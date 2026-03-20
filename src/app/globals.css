@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0a;
+  --color-surface: #111111;
+  --color-surface-2: #1a1a1a;
+  --color-surface-3: #242424;
+  --color-border: #2a2a2a;
+  --color-border-bright: #3a3a3a;
+
+  --color-olive: #4a5c2a;
+  --color-olive-light: #5d7335;
+  --color-olive-dark: #3a4820;
+  --color-olive-muted: #2a3518;
+
+  --color-orange: #f97316;
+  --color-orange-light: #fb923c;
+  --color-orange-dark: #ea580c;
+
+  --color-text-primary: #e8e8e0;
+  --color-text-secondary: #8a8a7a;
+  --color-text-muted: #5a5a4a;
+
+  --font-bebas: var(--font-bebas-neue);
+  --font-rajdhani: var(--font-rajdhani);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #0a0a0a;
+  color: #e8e8e0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a5c2a;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5d7335;
+}
+
+/* Tactical grid texture overlay */
+.tactical-grid {
+  background-image:
+    linear-gradient(rgba(74, 92, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 92, 42, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scanline effect */
+.scanline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Orange glow */
+.glow-orange {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+}
+
+.glow-orange-sm {
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
+}
+
+/* Olive glow */
+.glow-olive {
+  box-shadow: 0 0 20px rgba(74, 92, 42, 0.4);
+}
+
+/* Text glow */
+.text-glow-orange {
+  text-shadow: 0 0 12px rgba(249, 115, 22, 0.6);
+}
+
+/* Clip path - angled corners */
+.clip-tactical {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.clip-tactical-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+/* Panel slide animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-radar {
+  animation: radar-spin 3s linear infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* Map container full height */
+.map-container {
+  position: absolute;
+  inset: 0;
+}
+
+/* Hide Google Maps default UI clutter */
+.gm-style-cc,
+.gmnoprint a,
+.gmnoprint span {
+  display: none !important;
+}
+
+/* Field tag badges */
+.field-tag {
+  font-family: var(--font-rajdhani);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border: 1px solid;
+}
+
+/* Hairline borders */
+.border-hairline {
+  border-width: 0.5px;
+}
+
+/* Number counter style */
+.stat-number {
+  font-family: var(--font-bebas);
+  line-height: 1;
+}
